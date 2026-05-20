@@ -1,0 +1,52 @@
+### Health check
+GET http://localhost:3000/api
+
+### Swagger UI
+GET http://localhost:3000/api-docs
+
+### Register user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ivan Petrenko",
+  "email": "ivan@example.com",
+  "password": "Password123!",
+  "confirmPassword": "Password123!",
+  "role": "user"
+}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "ivan@example.com",
+  "password": "Password123!"
+}
+
+### Cached optimized posts list
+GET http://localhost:3000/posts?page=1&limit=5&search=Node
+
+### Create post: replace token
+POST http://localhost:3000/posts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Відгук про книгу",
+  "content": "Книга корисна для вивчення backend-розробки.",
+  "type": "review"
+}
+
+### Cache stats: admin token required
+GET http://localhost:3000/cache/stats
+Authorization: Bearer {{adminToken}}
+
+### Clear cache: admin token required
+DELETE http://localhost:3000/cache
+Authorization: Bearer {{adminToken}}
+
+### Protected status
+GET http://localhost:3000/status
+Authorization: Bearer {{accessToken}}

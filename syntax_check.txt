@@ -1,0 +1,5 @@
+
+> bookflow-security-performance-testing@5.0.0 check
+> node --check server.js && node --check middlewares/security.js && node --check middlewares/cacheMiddleware.js && node --check utils/cache.js && node --check controllers/postController.js && node --check routes/cache.routes.js && node --check docs/swagger.js && node --check tests/api.security.test.js
+
+

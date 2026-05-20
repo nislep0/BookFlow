@@ -1,0 +1,23 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 20
+      arrivalRate: 2
+      name: "Warm up"
+    - duration: 30
+      arrivalRate: 5
+      rampTo: 10
+      name: "Load growth"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Public API and cached posts"
+    flow:
+      - get:
+          url: "/api"
+      - get:
+          url: "/posts?page=1&limit=5"
+      - get:
+          url: "/posts?page=1&limit=5"

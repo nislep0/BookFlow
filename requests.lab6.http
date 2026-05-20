@@ -1,0 +1,51 @@
+### API info
+GET http://localhost:3000/api
+
+### Health check
+GET http://localhost:3000/health
+
+### OpenAPI JSON
+GET http://localhost:3000/api-docs.json
+
+### Register user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Lab Six User",
+  "email": "lab6@example.com",
+  "password": "Password123!",
+  "confirmPassword": "Password123!",
+  "role": "user"
+}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "lab6@example.com",
+  "password": "Password123!"
+}
+
+### Protected profile
+GET http://localhost:3000/profile
+Authorization: Bearer {{accessToken}}
+
+### Create post
+POST http://localhost:3000/posts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Swagger documentation",
+  "content": "REST API endpoint successfully tested through Swagger UI.",
+  "type": "review"
+}
+
+### Get posts with pagination and search
+GET http://localhost:3000/posts?page=1&limit=5&search=Swagger
+
+### Server status
+GET http://localhost:3000/status
+Authorization: Bearer {{accessToken}}

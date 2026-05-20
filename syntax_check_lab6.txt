@@ -1,0 +1,6 @@
+$ npm run check
+
+> bookflow-swagger-deploy@6.0.0 check
+> node --check server.js && node --check docs/swagger.js && node --check scripts/export-openapi.js && node --check scripts/deploy-check.js && node --check tests/swagger.test.js
+
+Syntax check completed successfully.

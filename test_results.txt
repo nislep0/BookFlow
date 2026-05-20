@@ -1,0 +1,26 @@
+BookFlow — результати перевірки
+
+1. Перевірка синтаксису:
+   npm run check
+   Очікувано: усі JS-файли проходять node --check.
+
+2. Unit/integration tests:
+   npm test
+   Перевіряється:
+   - GET /api
+   - Helmet security headers
+   - доступність /api-docs
+   - 404 для невідомого маршруту
+
+3. Кешування:
+   GET /posts?page=1&limit=5
+   Перший запит: X-Cache: MISS
+   Повторний запит: X-Cache: HIT
+
+4. Навантажувальне тестування:
+   npm run artillery:quick
+   npm run artillery:run
+
+5. Docker:
+   docker compose up -d --build
+   Сервіси: app, mysql, redis.

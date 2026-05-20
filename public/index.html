@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookFlow — бібліотечна система</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="BookFlow">
+        <img src="assets/logo.svg" alt="BookFlow logo" />
+        <span>BookFlow</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Головна навігація">
+        <a href="#catalog">Каталог</a>
+        <a href="#features">Можливості</a>
+        <a href="#students">Читачі API</a>
+        <a href="#about">Про систему</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Адаптивний вебзастосунок</p>
+          <h1>Проста система керування бібліотекою</h1>
+          <p>
+            BookFlow допомагає читачам швидко знаходити книги, а бібліотекарям — вести каталог,
+            бронювання, видачу та повернення літератури.
+          </p>
+          <a class="button" href="#catalog">Перейти до каталогу</a>
+        </div>
+        <div class="hero-card" aria-label="Статистика бібліотеки">
+          <strong>1 240</strong>
+          <span>книг у каталозі</span>
+          <strong>320</strong>
+          <span>активних читачів</span>
+          <strong>98%</strong>
+          <span>успішних бронювань</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <h2>Популярні книги</h2>
+        <p class="section-text">Каталог демонструє приклад інформаційних карток, які перебудовуються залежно від ширини екрана.</p>
+        <div class="cards-grid">
+          <article class="book-card">
+            <span class="tag">Програмування</span>
+            <h3>Основи JavaScript</h3>
+            <p>Навчальний посібник для початку роботи з веброзробкою.</p>
+            <button>Забронювати</button>
+          </article>
+          <article class="book-card">
+            <span class="tag">Бази даних</span>
+            <h3>SQL для студентів</h3>
+            <p>Практичні приклади запитів, таблиць та зв’язків.</p>
+            <button>Забронювати</button>
+          </article>
+          <article class="book-card">
+            <span class="tag">Web</span>
+            <h3>HTML і CSS</h3>
+            <p>Створення адаптивних інтерфейсів для різних пристроїв.</p>
+            <button>Забронювати</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted" id="features">
+      <div class="container">
+        <h2>Функції системи</h2>
+        <div class="features-list">
+          <div><b>Пошук</b><span>за назвою, автором або категорією</span></div>
+          <div><b>Бронювання</b><span>книги з перевіркою доступності</span></div>
+          <div><b>Кабінет</b><span>історія видачі та активні бронювання</span></div>
+          <div><b>Адміністрування</b><span>керування книгами і користувачами</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="students">
+      <div class="container">
+        <h2>Читачі з backend API</h2>
+        <p class="section-text">
+          Цей блок отримує дані з маршруту <code>GET /students</code>, який реалізовано у Node.js/Express.
+        </p>
+
+        <form class="student-form" id="studentForm">
+          <input type="text" id="studentName" name="name" placeholder="ПІБ читача" required />
+          <input type="text" id="studentGroup" name="group" placeholder="Група" required />
+          <button type="submit">Додати читача</button>
+        </form>
+
+        <div class="api-status" id="apiStatus">Завантаження даних...</div>
+        <div class="students-grid" id="studentsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-box">
+        <h2>Про систему</h2>
+        <p>
+          Обрана предметна область є простою для моделювання і зручною для подальших лабораторних робіт:
+          у backend можна реалізувати CRUD для книг, користувачів, бронювань та видач, підключити MySQL,
+          JWT-авторизацію, Swagger-документацію й деплой.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-inner">
+      <p>© 2026 BookFlow. Навчальний проєкт.</p>
+      <p>Email: library@example.com</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
